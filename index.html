@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有限会社タタニ | 宇土市の文房具・事務用品店</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      transition: box-shadow 0.3s;
+    }
+    #header.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.10); }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: #1a5c8a;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px;
+    }
+    .logo-mark span {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-text .company-ja {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #1a1a1a;
+    }
+    .logo-text .company-en {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: #888;
+      text-transform: uppercase;
+    }
+
+    /* ===== GLOBAL NAV ===== */
+    .global-nav { display: flex; align-items: center; height: 72px; }
+    .global-nav > ul { display: flex; height: 100%; }
+    .global-nav > ul > li { position: relative; height: 100%; }
+    .global-nav > ul > li > a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #1a1a1a;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .global-nav > ul > li > a:hover,
+    .global-nav > ul > li:hover > a { color: #1a5c8a; }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 72px; left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border-top: 3px solid #1a5c8a;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      min-width: 200px;
+      z-index: 999;
+    }
+    .global-nav > ul > li:hover .dropdown { display: block; }
+    .dropdown li a {
+      display: block;
+      padding: 12px 20px;
+      font-size: 13px;
+      color: #333;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown li a:hover { background: #f0f4f8; color: #1a5c8a; }
+
+    .header-cta { margin-left: 20px; }
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      background: #1a5c8a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-contact:hover { background: #144a70; }
+
+    /* ===== HAMBURGER ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: #1a1a1a;
+      transition: all 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 580px;
+      overflow: hidden;
+      margin-top: 72px;
+    }
+    .hero-slides { height: 100%; position: relative; }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 80px;
+    }
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-title-ja {
+      font-size: clamp(30px, 5vw, 54px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    .hero-title-ja span { color: #f0c040; }
+    .hero-sub {
+      font-size: clamp(14px, 1.8vw, 17px);
+      color: rgba(255,255,255,0.85);
+      max-width: 480px;
+      margin-bottom: 40px;
+      line-height: 1.9;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      background: #1a5c8a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: background 0.2s, gap 0.2s;
+      width: fit-content;
+    }
+    .hero-btn:hover { background: #144a70; gap: 18px; }
+    .hero-btn::after { content: '→'; font-size: 16px; }
+
+    .hero-indicators {
+      position: absolute;
+      bottom: 36px; left: 80px;
+      display: flex; gap: 10px; z-index: 10;
+    }
+    .hero-dot {
+      width: 32px; height: 3px;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: background 0.3s, width 0.3s;
+    }
+    .hero-dot.active { background: #f0c040; width: 48px; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px; right: 80px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: rgba(255,255,255,0.3);
+      position: relative; overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -100%; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.8);
+      animation: scrollDown 2s infinite;
+    }
+    @keyframes scrollDown {
+      0% { top: -100%; }
+      100% { top: 100%; }
+    }
+
+    /* ===== VISUAL BG ===== */
+    .vis-hero-1 {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #0d2a3d 0%, #1a5c8a 60%, #2a7ab8 100%);
+    }
+    .vis-hero-2 {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1a2a1a 0%, #2a4a3a 60%, #3a6a4a 100%);
+    }
+    .vis-hero-3 {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #2a1a0a 0%, #5a3a10 60%, #8a5a20 100%);
+    }
+
+    /* Pattern overlay */
+    .vis-hero-1::after,
+    .vis-hero-2::after,
+    .vis-hero-3::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.02) 60px,
+        rgba(255,255,255,0.02) 61px
+      );
+    }
+
+    /* ===== NEWS TICKER ===== */
+    #news-ticker { background: #1a1a1a; }
+    .ticker-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: stretch;
+      min-height: 52px;
+    }
+    .ticker-label {
+      background: #1a5c8a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-scroll {
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 60px;
+      animation: tickerMove 28s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+    .ticker-date { color: #f0c040; font-size: 12px; font-weight: 700; }
+    .ticker-item a { color: rgba(255,255,255,0.8); transition: color 0.2s; }
+    .ticker-item a:hover { color: #f0c040; }
+
+    /* ===== SECTION COMMON ===== */
+    .section { padding: 100px 0; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .section-header { margin-bottom: 56px; }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #1a5c8a;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      color: #1a1a1a;
+    }
+    .section-title-en {
+      font-size: 13px;
+      color: #aaa;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { background: #fafafa; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual { position: relative; }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(120deg, #0d2a3d 0%, #1a5c8a 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-img-main-text {
+      color: rgba(255,255,255,0.15);
+      font-size: 80px;
+      font-weight: 900;
+      letter-spacing: -4px;
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      width: 45%;
+      aspect-ratio: 1;
+      background: #1a5c8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-accent-text { color: #fff; text-align: center; line-height: 1.3; }
+    .about-accent-text .year { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
+    .about-accent-text .year-label { font-size: 11px; letter-spacing: 0.1em; opacity: 0.8; }
+
+    .about-lead { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #1a5c8a; margin-bottom: 16px; }
+    .about-catch {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 900;
+      line-height: 1.5;
+      color: #1a1a1a;
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+    .about-body { font-size: 15px; color: #555; line-height: 2; margin-bottom: 40px; }
+    .about-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 2px solid #1a1a1a;
+      color: #1a1a1a;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: all 0.25s;
+    }
+    .about-btn:hover { background: #1a1a1a; color: #fff; gap: 16px; }
+    .about-btn::after { content: '→'; }
+
+    /* ===== PRODUCTS ===== */
+    #products { background: #fff; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      background: #1a1a1a;
+    }
+    .product-card-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-card-bg { transform: scale(1.06); }
+    .product-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 28px;
+      transition: background 0.3s;
+    }
+    .product-card:hover .product-overlay {
+      background: linear-gradient(to top, rgba(26,92,138,0.92) 0%, rgba(26,92,138,0.45) 60%, transparent 100%);
+    }
+    .product-num { font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+    .product-name { font-size: 20px; font-weight: 900; color: #fff; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .product-name-en { font-size: 11px; letter-spacing: 0.15em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+    .product-arrow {
+      position: absolute; bottom: 24px; right: 24px;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.4);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+      transition: all 0.25s;
+    }
+    .product-card:hover .product-arrow { background: #fff; color: #1a5c8a; border-color: #fff; }
+
+    .vis-prod-1 { background: linear-gradient(135deg, #1a2a5c 0%, #2a4a9a 100%); }
+    .vis-prod-2 { background: linear-gradient(135deg, #1a3a2a 0%, #2a6a4a 100%); }
+    .vis-prod-3 { background: linear-gradient(135deg, #3a2a1a 0%, #6a4a2a 100%); }
+    .vis-prod-4 { background: linear-gradient(135deg, #2a1a3a 0%, #4a2a6a 100%); }
+    .vis-prod-5 { background: linear-gradient(135deg, #1a3a3a 0%, #2a5a5a 100%); }
+    .vis-prod-6 { background: linear-gradient(135deg, #3a1a1a 0%, #6a2a2a 100%); }
+
+    .vis-label {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.2);
+      font-size: 13px; letter-spacing: 0.1em;
+      pointer-events: none;
+    }
+
+    /* ===== FEATURES ===== */
+    #features { background: #f5f5f5; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-item {
+      background: #fff;
+      padding: 40px 32px;
+      border-top: 4px solid #1a5c8a;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .feature-item:hover {
+      box-shadow: 0 8px 24px rgba(26,92,138,0.12);
+      transform: translateY(-4px);
+    }
+    .feature-num {
+      font-size: 48px;
+      font-weight: 900;
+      color: #e8f0f8;
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -2px;
+    }
+    .feature-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .feature-body { font-size: 14px; color: #666; line-height: 1.9; }
+
+    /* ===== NUMBERS ===== */
+    #numbers { background: #1a2a3d; }
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: #2a3a4d;
+    }
+    .number-item {
+      background: #1a2a3d;
+      padding: 48px 32px;
+      text-align: center;
+      transition: background 0.25s;
+    }
+    .number-item:hover { background: #20324a; }
+    .number-val {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 900;
+      color: #f0c040;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+    }
+    .number-unit { font-size: 20px; color: #f0c040; }
+    .number-label { font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; line-height: 1.6; }
+    .number-label-en { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 4px; }
+
+    /* ===== COMPANY ===== */
+    #company { background: #fff; }
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table tr { border-bottom: 1px solid #eee; }
+    .info-table th {
+      padding: 16px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 0.06em;
+      width: 120px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .info-table td { padding: 16px 0; font-size: 14px; color: #333; line-height: 1.8; }
+    .info-table td a { color: #1a5c8a; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+    .info-table td a:hover { border-color: #1a5c8a; }
+
+    .map-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: #e8e8e8;
+      overflow: hidden;
+    }
+    .map-placeholder iframe { width: 100%; height: 100%; border: 0; }
+    .company-access {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: #f0f4f8;
+      border-left: 3px solid #1a5c8a;
+    }
+    .company-access p { font-size: 13px; color: #555; line-height: 1.9; }
+    .company-access strong { color: #1a1a1a; }
+
+    /* ===== CONTACT CTA ===== */
+    #contact-cta {
+      background: #1a2a3d;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent, transparent 40px,
+        rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 80px
+      );
+    }
+    .cta-inner {
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto;
+      padding: 100px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .cta-label { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: #f0c040; margin-bottom: 16px; }
+    .cta-title { font-size: clamp(24px, 3.5vw, 36px); font-weight: 900; color: #fff; line-height: 1.4; letter-spacing: 0.04em; }
+    .cta-sub { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.9; margin-top: 16px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 16px; }
+    .cta-tel-block { padding: 24px 28px; border: 1px solid rgba(255,255,255,0.15); }
+    .cta-tel-label { font-size: 11px; letter-spacing: 0.15em; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 8px; }
+    .cta-tel { font-size: 30px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+    .cta-tel a { color: #fff; }
+    .cta-tel-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+    .btn-form {
+      display: flex;
+      align-items: center; justify-content: space-between;
+      padding: 18px 28px;
+      background: #1a5c8a;
+      color: #fff;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.06em;
+      transition: background 0.2s;
+    }
+    .btn-form:hover { background: #144a70; }
+    .btn-form::after { content: '→'; font-size: 18px; }
+
+    /* ===== FOOTER ===== */
+    #footer { background: #111; color: rgba(255,255,255,0.75); }
+    .footer-main {
+      max-width: 1200px; margin: 0 auto;
+      padding: 64px 40px 48px;
+      display: grid;
+      grid-template-columns: 260px 1fr 1fr 1fr;
+      gap: 48px;
+    }
+    .footer-brand .logo-mark { background: #1a5c8a; }
+    .footer-company-name { font-size: 15px; font-weight: 700; color: #fff; margin-top: 16px; margin-bottom: 8px; }
+    .footer-address { font-size: 12px; line-height: 2; color: rgba(255,255,255,0.5); }
+    .footer-nav-title {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #fff; margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-nav li { margin-bottom: 10px; }
+    .footer-nav a {
+      font-size: 13px; color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .footer-nav a::before {
+      content: '';
+      display: inline-block;
+      width: 16px; height: 1px;
+      background: #1a5c8a;
+      flex-shrink: 0;
+      transition: width 0.2s;
+    }
+    .footer-nav a:hover { color: #fff; }
+    .footer-nav a:hover::before { width: 24px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 20px 40px;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.06em; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 11px; color: rgba(255,255,255,0.4); transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0; bottom: 0;
+      background: #fff; overflow-y: auto; z-index: 999; padding: 24px;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav > ul > li { border-bottom: 1px solid #eee; }
+    .mobile-nav > ul > li > a { display: block; padding: 16px 0; font-size: 15px; font-weight: 700; }
+    .mobile-nav .sub-items a { display: block; padding: 10px 16px; font-size: 13px; color: #555; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .company-grid { grid-template-columns: 1fr; gap: 48px; }
+      .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .global-nav, .header-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { padding: 0 28px; }
+      .hero-indicators { left: 28px; }
+      .scroll-hint { right: 28px; }
+      .section { padding: 64px 0; }
+      .section-inner { padding: 0 20px; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .numbers-grid { grid-template-columns: 1fr 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo-area">
+      <div class="logo-mark"><span>タ</span></div>
+      <div class="logo-text">
+        <div class="company-ja">有限会社タタニ</div>
+        <div class="company-en">Tatani Co., Ltd.</div>
+      </div>
+    </a>
+
+    <nav class="global-nav">
+      <ul>
+        <li>
+          <a href="#about">私たちについて</a>
+          <ul class="dropdown">
+            <li><a href="#about">企業理念</a></li>
+            <li><a href="#company">会社概要</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#products">商品・サービス</a>
+          <ul class="dropdown">
+            <li><a href="#products">文房具・筆記用具</a></li>
+            <li><a href="#products">事務用品</a></li>
+            <li><a href="#products">オフィス備品</a></li>
+            <li><a href="#products">法人・一括対応</a></li>
+          </ul>
+        </li>
+        <li><a href="#features">選ばれる理由</a></li>
+        <li><a href="#company">会社情報</a></li>
+        <li><a href="#contact-cta">お問い合わせ</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <a href="tel:0964220036" class="btn-contact">お問い合わせ</a>
+    </div>
+
+    <div class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <ul>
+    <li>
+      <a href="#about">私たちについて</a>
+      <div class="sub-items">
+        <a href="#about">企業理念</a>
+        <a href="#company">会社概要</a>
+      </div>
+    </li>
+    <li><a href="#products">商品・サービス</a></li>
+    <li><a href="#features">選ばれる理由</a></li>
+    <li><a href="#company">会社情報</a></li>
+    <li><a href="tel:0964220036" style="color:#1a5c8a;padding:20px 0;display:block;font-weight:700;">☎ 0964-22-0036</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active">
+      <div class="vis-hero-1" style="position:absolute;inset:0;"></div>
+    </div>
+    <div class="hero-slide">
+      <div class="vis-hero-2" style="position:absolute;inset:0;"></div>
+    </div>
+    <div class="hero-slide">
+      <div class="vis-hero-3" style="position:absolute;inset:0;"></div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-label">Tatani Co., Ltd. — Since Uto City, Kumamoto</div>
+    <h1 class="hero-title-ja">
+      地域の<span>文房具・事務</span>を、<br>
+      ずっと支え続ける。
+    </h1>
+    <p class="hero-sub">
+      熊本県宇土市に根ざし、地域のお客様・企業様の<br>
+      日々の仕事と暮らしに寄り添ってきたタタニです。<br>
+      豊富な品揃えと迅速な対応で、お役に立てます。
+    </p>
+    <a href="#products" class="hero-btn">商品・サービスを見る</a>
+  </div>
+
+  <div class="hero-indicators">
+    <div class="hero-dot active" onclick="goToSlide(0)"></div>
+    <div class="hero-dot" onclick="goToSlide(1)"></div>
+    <div class="hero-dot" onclick="goToSlide(2)"></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== NEWS TICKER ===== -->
+<div id="news-ticker">
+  <div class="ticker-inner">
+    <div class="ticker-label">News</div>
+    <div class="ticker-scroll">
+      <div class="ticker-track">
+        <div class="ticker-item">
+          <span class="ticker-date">2026.05.01</span>
+          <a href="#">春の新商品・文具フェアを開催中です</a>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-date">2026.04.01</span>
+          <a href="#">法人・一括注文の受付を強化いたしました</a>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-date">2026.03.10</span>
+          <a href="#">年度末の事務用品まとめ買いキャンペーン実施中</a>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-date">2026.01.06</span>
+          <a href="#">2026年の営業を開始いたしました</a>
+        </div>
+        <!-- duplicate -->
+        <div class="ticker-item">
+          <span class="ticker-date">2026.05.01</span>
+          <a href="#">春の新商品・文具フェアを開催中です</a>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-date">2026.04.01</span>
+          <a href="#">法人・一括注文の受付を強化いたしました</a>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-date">2026.03.10</span>
+          <a href="#">年度末の事務用品まとめ買いキャンペーン実施中</a>
+        </div>
+        <div class="ticker-item">
+          <span class="ticker-date">2026.01.06</span>
+          <a href="#">2026年の営業を開始いたしました</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="section" style="background:#fafafa;">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-main">
+          <div class="about-img-main-text">TATANI</div>
+        </div>
+        <div class="about-img-accent">
+          <div class="about-accent-text">
+            <div class="year">Local</div>
+            <div class="year-label">地元密着</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="about-lead">Our Philosophy</p>
+        <h2 class="about-catch">
+          宇土市と共に歩む、<br>
+          身近な文房具店。
+        </h2>
+        <p class="about-body">
+          有限会社タタニは、熊本県宇土市に根ざした地元密着型の文房具・事務用品店です。<br><br>
+          近所の学生さんから地域の企業・官公庁まで、幅広いお客様の「必要なものがここにある」という安心感を大切にしています。<br><br>
+          豊富な品揃えと顔の見える対応で、地域の皆様の毎日を支えてまいります。
+        </p>
+        <a href="#company" class="about-btn">会社概要を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section id="products" class="section" style="background:#fff;">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Products &amp; Services</div>
+      <h2 class="section-title">商品・サービス</h2>
+      <div class="section-title-en">What We Offer</div>
+    </div>
+  </div>
+  <div class="product-grid" style="max-width:1200px;margin:0 auto;">
+    <div class="product-card">
+      <div class="product-card-bg vis-prod-1" style="height:100%;">
+        <div class="vis-label">文房具</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-num">01</div>
+        <div class="product-name">文房具・筆記用具</div>
+        <div class="product-name-en">Stationery</div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-bg vis-prod-2" style="height:100%;">
+        <div class="vis-label">事務用品</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-num">02</div>
+        <div class="product-name">事務用品・OA用品</div>
+        <div class="product-name-en">Office Supplies</div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-bg vis-prod-3" style="height:100%;">
+        <div class="vis-label">オフィス備品</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-num">03</div>
+        <div class="product-name">オフィス備品</div>
+        <div class="product-name-en">Office Equipment</div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-bg vis-prod-4" style="height:100%;">
+        <div class="vis-label">法人対応</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-num">04</div>
+        <div class="product-name">法人・一括注文</div>
+        <div class="product-name-en">Bulk Orders</div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-bg vis-prod-5" style="height:100%;">
+        <div class="vis-label">学校・教育</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-num">05</div>
+        <div class="product-name">学校・教育用品</div>
+        <div class="product-name-en">Educational</div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+    <div class="product-card">
+      <div class="product-card-bg vis-prod-6" style="height:100%;">
+        <div class="vis-label">ギフト</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-num">06</div>
+        <div class="product-name">ギフト・贈答品</div>
+        <div class="product-name-en">Gift Items</div>
+      </div>
+      <div class="product-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" class="section" style="background:#f5f5f5;">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">タタニが選ばれる理由</h2>
+      <div class="section-title-en">Our Strengths</div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-num">01</div>
+        <div class="feature-title">地元密着の安心感</div>
+        <div class="feature-body">
+          宇土市で長年培ってきた信頼と実績。地域のお客様のニーズをよく知るスタッフが、親身になって対応いたします。困ったときは気軽にご相談ください。
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">02</div>
+        <div class="feature-title">豊富な品揃え</div>
+        <div class="feature-body">
+          文房具から事務用品、OA用品まで幅広く取り揃えています。在庫がない場合も迅速に取り寄せ対応いたします。まずはお気軽にお問い合わせください。
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">03</div>
+        <div class="feature-title">法人・一括対応</div>
+        <div class="feature-body">
+          企業・官公庁・学校などの大口注文にも対応。見積もりから納品まで一括でサポートし、総務・購買担当者様の手間を大幅に削減します。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<section id="numbers" class="section" style="padding:80px 0;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 40px 48px;">
+    <div class="section-label" style="color:#f0c040;">Our Numbers</div>
+    <h2 class="section-title" style="color:#fff;">数字で見るタタニ</h2>
+  </div>
+  <div class="numbers-grid" style="max-width:1200px;margin:0 auto;">
+    <div class="number-item">
+      <div class="number-val">宇土<span class="number-unit" style="font-size:18px;">市</span></div>
+      <div class="number-label">地元密着エリア</div>
+      <div class="number-label-en">Local Area</div>
+    </div>
+    <div class="number-item">
+      <div class="number-val">6<span class="number-unit">種</span></div>
+      <div class="number-label">主要商品カテゴリ</div>
+      <div class="number-label-en">Categories</div>
+    </div>
+    <div class="number-item">
+      <div class="number-val">法人<span class="number-unit" style="font-size:18px;">対応</span></div>
+      <div class="number-label">一括・大口注文OK</div>
+      <div class="number-label-en">Bulk Orders</div>
+    </div>
+    <div class="number-item">
+      <div class="number-val">迅速<span class="number-unit" style="font-size:18px;">対応</span></div>
+      <div class="number-label">お問い合わせ・取寄せ</div>
+      <div class="number-label-en">Quick Response</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPANY ===== -->
+<section id="company" class="section" style="background:#fff;">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Company</div>
+      <h2 class="section-title">会社情報</h2>
+      <div class="section-title-en">Corporate Information</div>
+    </div>
+    <div class="company-grid">
+      <div>
+        <table class="info-table">
+          <tr>
+            <th>商号</th>
+            <td>有限会社タタニ</td>
+          </tr>
+          <tr>
+            <th>業種</th>
+            <td>文房具・事務用品販売</td>
+          </tr>
+          <tr>
+            <th>所在地</th>
+            <td>〒869-0425<br>熊本県宇土市栗崎町1182-1</td>
+          </tr>
+          <tr>
+            <th>電話</th>
+            <td><a href="tel:0964220036">0964-22-0036</a></td>
+          </tr>
+          <tr>
+            <th>営業時間</th>
+            <td>お問い合わせください</td>
+          </tr>
+          <tr>
+            <th>最寄り駅</th>
+            <td>松橋駅（約2.1km）</td>
+          </tr>
+        </table>
+      </div>
+      <div>
+        <div class="company-map-label" style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#888;margin-bottom:16px;">Access Map</div>
+        <div class="map-placeholder">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330!2d130.66!3d32.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x354e6d0000000001%3A0x0!2z5a6J5bO25a6J5bO2!5e0!3m2!1sja!2sjp!4v1000000000001!5m2!1sja!2sjp"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="有限会社タタニ 地図">
+          </iframe>
+        </div>
+        <div class="company-access">
+          <p>
+            <strong>〒869-0425</strong><br>
+            熊本県宇土市栗崎町1182-1<br>
+            ☎ <a href="tel:0964220036" style="color:#1a5c8a;">0964-22-0036</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT CTA ===== -->
+<section id="contact-cta">
+  <div class="cta-inner">
+    <div>
+      <div class="cta-label">Contact Us</div>
+      <h2 class="cta-title">
+        お気軽にご相談・<br>
+        お問い合わせください
+      </h2>
+      <p class="cta-sub">
+        商品の在庫確認、法人の一括注文、<br>
+        取り寄せのご依頼など、<br>
+        どんな小さなことでもお声がけください。
+      </p>
+    </div>
+    <div class="cta-actions">
+      <div class="cta-tel-block">
+        <div class="cta-tel-label">Phone</div>
+        <div class="cta-tel"><a href="tel:0964220036">0964-22-0036</a></div>
+        <div class="cta-tel-sub">営業時間内にお電話ください</div>
+      </div>
+      <a href="#" class="btn-form">お問い合わせフォームへ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo-area">
+        <div class="logo-mark"><span>タ</span></div>
+      </div>
+      <div class="footer-company-name">有限会社タタニ</div>
+      <div class="footer-address">
+        〒869-0425<br>
+        熊本県宇土市栗崎町1182-1<br>
+        TEL: 0964-22-0036<br>
+        文房具・事務用品
+      </div>
+    </div>
+    <div>
+      <div class="footer-nav-title">Company</div>
+      <ul class="footer-nav">
+        <li><a href="#about">企業理念</a></li>
+        <li><a href="#company">会社概要</a></li>
+        <li><a href="#features">選ばれる理由</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-nav-title">Products</div>
+      <ul class="footer-nav">
+        <li><a href="#products">文房具・筆記用具</a></li>
+        <li><a href="#products">事務用品・OA用品</a></li>
+        <li><a href="#products">法人・一括注文</a></li>
+        <li><a href="#products">ギフト・贈答品</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-nav-title">Contact</div>
+      <ul class="footer-nav">
+        <li><a href="tel:0964220036">お電話でのお問い合わせ</a></li>
+        <li><a href="#contact-cta">お問い合わせフォーム</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 有限会社タタニ All Rights Reserved.</div>
+    <div class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">サイトマップ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== */
+<script>
+  // Header scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hero slider
+  let current = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  function goToSlide(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  setInterval(() => goToSlide((current + 1) % slides.length), 5000);
+
+  // Mobile nav
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  document.querySelectorAll('.mobile-nav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.feature-item, .number-item, .product-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
